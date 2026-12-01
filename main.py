@@ -1,4 +1,7 @@
+import json
 import os
+import urllib.error
+import urllib.request
 import stripe
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
@@ -153,6 +156,177 @@ async def serve_hub_landing():
             </div>
         </footer>
 
+<!-- Guía IA del Ecosistema Kempromed -->
+<div id="kempromed-guide-root" style="position:fixed;bottom:20px;right:20px;z-index:9999;font-family:system-ui,-apple-system,sans-serif;">
+  <button id="guide-toggle-btn" type="button" style="background:#0f172a;color:#ffffff;border:1px solid #334155;border-radius:9999px;padding:12px 16px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,0.35);">
+    Guía IA · Ecosistema
+  </button>
+
+  <div id="guide-panel" style="display:none;width:320px;max-width:calc(100vw - 32px);background:#020617;color:#f1f5f9;border:1px solid #1e293b;border-radius:16px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,0.5);">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#0f172a;border-bottom:1px solid #1e293b;">
+      <div>
+        <div style="font-size:13px;font-weight:600;">Guía del Ecosistema</div>
+        <div style="font-size:11px;color:#94a3b8;">K-Aura · Flow · Nexus · K-Pro-Educacion</div>
+      </div>
+      <button id="guide-close-btn" type="button" style="background:transparent;border:none;color:#cbd5e1;font-size:12px;cursor:pointer;padding:4px 8px;">
+        Cerrar
+      </button>
+    </div>
+
+    <div id="guide-messages" style="padding:12px;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:13px;">
+      <div style="background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:9px 11px;line-height:1.45;">
+        Hola, soy el guía del ecosistema. Pregúntame qué hace cada aplicación o cuál te conviene: K-Aura, Kempromed Flow, Kempromed Nexus o K-Pro-Educacion.
+      </div>
+    </div>
+
+    <form id="guide-form" style="display:flex;gap:6px;padding:10px;background:#0f172a;border-top:1px solid #1e293b;">
+      <input id="guide-input" type="text" placeholder="Pregunta por las 4 apps..." style="flex:1;background:#020617;color:#ffffff;border:1px solid #334155;border-radius:8px;padding:8px 10px;font-size:12px;outline:none;" />
+      <button id="guide-send-btn" type="submit" style="background:#2563eb;color:#ffffff;border:none;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer;">
+        Enviar
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  const toggleBtn = document.getElementById('guide-toggle-btn');
+  const closeBtn = document.getElementById('guide-close-btn');
+  const panel = document.getElementById('guide-panel');
+  const form = document.getElementById('guide-form');
+  const input = document.getElementById('guide-input');
+  const sendBtn = document.getElementById('guide-send-btn');
+  const messagesBox = document.getElementById('guide-messages');
+  const history = [];
+
+  function appendBubble(text, sender) {
+    const bubble = document.createElement('div');
+    bubble.textContent = text;
+    bubble.style.borderRadius = '12px';
+    bubble.style.padding = '9px 11px';
+    bubble.style.lineHeight = '1.45';
+    bubble.style.maxWidth = '88%';
+    if (sender === 'user') {
+      bubble.style.background = '#2563eb';
+      bubble.style.color = '#ffffff';
+      bubble.style.alignSelf = 'flex-end';
+    } else {
+      bubble.style.background = '#0f172a';
+      bubble.style.color = '#f1f5f9';
+      bubble.style.border = '1px solid #1e293b';
+      bubble.style.alignSelf = 'flex-start';
+    }
+    messagesBox.appendChild(bubble);
+    messagesBox.scrollTop = messagesBox.scrollHeight;
+    return bubble;
+  }
+
+  toggleBtn.addEventListener('click', function () {
+    toggleBtn.style.display = 'none';
+    panel.style.display = 'block';
+    input.focus();
+  });
+
+  closeBtn.addEventListener('click', function () {
+    panel.style.display = 'none';
+    toggleBtn.style.display = 'inline-block';
+  });
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    appendBubble(text, 'user');
+    history.push({ role: 'user', text: text });
+    input.value = '';
+    sendBtn.disabled = true;
+    const thinkingBubble = appendBubble('Pensando orientación...', 'assistant');
+
+    try {
+      const res = await fetch('/api/ecosystem-guide', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, history: history })
+      });
+      if (!res.ok) throw new Error('Error de red');
+      const data = await res.json();
+      const reply = data.reply || 'No pude generar una respuesta en este momento.';
+      thinkingBubble.textContent = reply;
+      history.push({ role: 'assistant', text: reply });
+    } catch (err) {
+      thinkingBubble.textContent = 'Error al consultar /api/ecosystem-guide. Verifica el servidor y GEMINI_API_KEY.';
+    } finally {
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  });
+})();
+</script>
     </body>
     </html>
     """
+    SYSTEM_PROMPT = """Eres el asistente guía oficial del ecosistema Kempromed (etapa de presentación para Google). Tu trabajo es orientar de forma clara, natural y útil a las personas que visitan la plataforma para que entiendan qué hace cada aplicación y cuál les corresponde según lo que buscan, sin forzar respuestas rígidas.
+
+Las cuatro aplicaciones principales del ecosistema son:
+1. K-Aura
+2. Kempromed Flow
+3. Kempromed Nexus
+4. K-Pro-Educacion
+
+Reglas de operación y límites:
+- Explica con claridad las diferencias y el propósito de K-Aura, Kempromed Flow, Kempromed Nexus y K-Pro-Educacion cuando pregunten por el ecosistema o por una necesidad específica.
+- Mantén siempre la separación de carriles y módulos entre las aplicaciones; no mezcles entornos ni prometas funciones que no estén confirmadas.
+- Opera bajo sesión seudonimizada (Estudiante K-415): nunca pidas, solicites ni almacenes datos personales sensibles ni datos biométricos.
+- Responde siempre en español, de forma directa, amable y práctica, indicando qué aplicación o sección revisar según la pregunta del usuario."""
+
+
+class GuideRequest(BaseModel):
+    message: str
+    history: list[dict] | None = None
+
+
+@app.post("/api/ecosystem-guide")
+def ecosystem_guide(payload: GuideRequest):
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        raise HTTPException(status_code=500, detail="GEMINI_API_KEY no configurada")
+
+    user_msg = (payload.message or "").strip()
+    if not user_msg:
+        raise HTTPException(status_code=400, detail="Mensaje vacío")
+
+    contents = []
+    for item in (payload.history or [])[-8:]:
+        role = "model" if item.get("role") == "assistant" else "user"
+        text = (item.get("text") or "").strip()
+        if text:
+            contents.append({"role": role, "parts": [{"text": text}]})
+
+    if not contents or contents[-1]["parts"][0]["text"] != user_msg:
+        contents.append({"role": "user", "parts": [{"text": user_msg}]})
+
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    body = json.dumps({
+        "system_instruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+        "contents": contents,
+    }).encode("utf-8")
+
+    req = urllib.request.Request(
+        url,
+        data=body,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        candidates = data.get("candidates") or []
+        parts = ((candidates[0].get("content") or {}).get("parts")) if candidates else []
+        reply = "".join(p.get("text", "") for p in parts if isinstance(p, dict)).strip()
+        return {"reply": reply or "No pude generar una respuesta en este momento."}
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="ignore")
+        raise HTTPException(status_code=502, detail=f"Error Gemini ({exc.code}): {detail}")
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Falla de conexión con Gemini: {exc}")
