@@ -17,7 +17,7 @@
     function trackWhatsAppContacto(modulo) {
       if (typeof gtag === 'function') {
         gtag('event', 'contacto_whatsapp_kempromed', {
-          'event_category': 'Leads_B2B',
+          'event_category': 'leads_B2B',
           'event_label': modulo
         });
       }
@@ -25,8 +25,7 @@
   </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Rajdhani', system-ui, -apple-system, sans-serif;
@@ -49,15 +48,15 @@
     <div class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
       <a href="#inicio" class="flex items-center gap-3.5">
         <div class="w-11 h-11 rounded-xl bg-[#0c1526] border border-sky-500/35 flex items-center justify-center logo-glow">
-          <svg class="w-7 h-7" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 34C9 28 11 16 20 13C27 11 33 16 32 23C31 29 24 31 20 27C17 24 18 19 22 18" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M36 14C39 20 37 32 28 35C21 37 15 32 16 25C17 19 24 17 28 21C31 24 30 29 26 30" stroke="#34d399" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M8 25H17L20 19L24 31L27 24H40" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg viewBox="0 0 7 7" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 12 34C9 28 11 26 13C27 11 33 16 23C21 17 24 19 28" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+            <path d="M36 14C39 20 37 22 35C21 35 24 31 28" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+            <path d="M25H17L26 19 24H31" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
         <div>
           <span class="font-tech text-base tracking-wider text-white font-bold block leading-none">KEMPROMED</span>
-          <span class="text-[11px] uppercase tracking-widest text-slate-400">Arquitectura Modular · 4 Hubs</span>
+          <span class="text-[11px] uppercase tracking-widest text-slate-400 font-tech">Arquitectura Modular · 4 Hubs</span>
         </div>
       </a>
 
@@ -72,69 +71,48 @@
   <section id="inicio" class="py-14 px-6 border-b border-slate-800/80 bg-[#090d16]">
     <div class="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
       <div class="max-w-2xl">
-        <div class="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-sky-400 bg-sky-950/50 border border-sky-800/50 px-3 py-1.5 rounded-full mb-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-950/50 border border-sky-800/60 mb-4">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          Repositorios y Servicios Separados · Cumplimiento Legal y Normativo
+          <span class="text-xs font-tech tracking-wider text-sky-300 uppercase">Repositorios y Servicios Separados · Cumplimiento Legal y Normativo</span>
         </div>
 
         <h1 class="text-3xl sm:text-5xl font-bold text-white leading-tight mb-3">
           Ecosistema de cuatro plataformas por sector
         </h1>
-
-        <p class="text-base sm:text-lg text-slate-300 mb-6">
+        <p class="text-base text-slate-300 mb-6">
           Módulos independientes, trazabilidad corporativa y alineación normativa para operar con rigor legal y técnico.
         </p>
 
         <div class="flex flex-wrap items-center gap-3">
-          <a href="https://wa.me/5216531216270?text=Hola%20equipo%20KemProMed,%20solicitamos%20informaci%C3%B3n%20y%20agenda%20para%20nuestra%20organizaci%C3%B3n."
+          <a href="https://wa.me/5216531216270?text=Hola%20Equipo%20KemProMed,%20solicitamos%20informaci%C3%B3n%20y%20agenda%20para%20nuestra%20organizaci%C3%B3n."
              target="_blank"
              rel="noopener noreferrer"
              onclick="trackWhatsAppContacto('Hero_WhatsApp_Equipo')"
              class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-5 py-3 rounded-lg transition">
             Contactar por WhatsApp
           </a>
-
-          <a href="https://calendar.app.google/x3X6f7ovLLCheM567"
+          <a href="https://calendar.app.google/x36f7ovLLCheM567"
              target="_blank"
              rel="noopener noreferrer"
              onclick="trackWhatsAppContacto('Hero_Google_Calendar')"
-             class="bg-[#039BE5] hover:bg-sky-500 text-white font-semibold px-5 py-3 rounded-lg transition">
+             class="bg-sky-500 hover:bg-sky-400 text-white font-semibold px-5 py-3 rounded-lg transition">
             Programar una cita
           </a>
         </div>
       </div>
 
-      <!-- Acceso rápido a los 4 hubs -->
-      <div class="bg-[#0e1422] border border-slate-800 rounded-2xl p-5 w-full lg:w-96">
-        <div class="flex items-center justify-between mb-4">
-          <span class="text-xs uppercase tracking-widest text-slate-400 font-bold">Despliegues Activos</span>
-          <span class="text-xs px-2.5 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/60 font-semibold">4 Entornos</span>
+      <!-- Estándar operativo del ecosistema (reemplaza las líneas 104–134) -->
+      <div class="bg-[#0e1422] border border-slate-800 rounded-2xl p-5 w-full lg:w-96 flex flex-col justify-between gap-3">
+        <div class="text-[11px] font-tech uppercase tracking-wider text-cyan-400">
+          Estándar Operativo · Arquitectura Modular
         </div>
-        <div class="grid grid-cols-2 gap-3 text-center">
-          <a href="https://k-aura-ser.onrender.com" target="_blank" rel="noopener noreferrer" class="bg-[#090d16] hover:border-amber-500/60 border border-slate-800 rounded-xl p-3 transition">
-            <div class="w-9 h-9 mx-auto mb-2 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center font-tech font-bold text-sm">A</div>
-            <div class="text-sm font-bold text-white">K-AURA</div>
-            <div class="text-[11px] text-slate-400">Finanzas</div>
-          </a>
-
-          <a href="https://k-pro-educacion.onrender.com" target="_blank" rel="noopener noreferrer" class="bg-[#090d16] hover:border-indigo-500/60 border border-slate-800 rounded-xl p-3 transition">
-            <div class="w-9 h-9 mx-auto mb-2 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center font-tech font-bold text-sm">E</div>
-            <div class="text-sm font-bold text-white">K-Pro-Educación</div>
-            <div class="text-[11px] text-slate-400">Normativa Académica</div>
-          </a>
-
-          <a href="https://kempromed-industrial.onrender.com" target="_blank" rel="noopener noreferrer" class="bg-[#090d16] hover:border-cyan-500/60 border border-slate-800 rounded-xl p-3 transition">
-            <div class="w-9 h-9 mx-auto mb-2 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center font-tech font-bold text-sm">I</div>
-            <div class="text-sm font-bold text-white">KemProMed Industrial</div>
-            <div class="text-[11px] text-slate-400">Operación y Flujos</div>
-          </a>
-
-          <a href="https://kempromed-nexus.onrender.com" target="_blank" rel="noopener noreferrer" class="bg-[#090d16] hover:border-emerald-500/60 border border-slate-800 rounded-xl p-3 transition">
-            <div class="w-9 h-9 mx-auto mb-2 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-tech font-bold text-sm">N</div>
-            <div class="text-sm font-bold text-white">KemProMed Nexus</div>
-            <div class="text-[11px] text-slate-400">Salud y Cumplimiento</div>
-          </a>
-        </div>
+        <p class="text-sm text-white font-semibold leading-snug">
+          Carriles aislados y sesión seudonimizada
+        </p>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Operación por módulos independientes sin mezclar entornos, bajo sesión seudonimizada
+          (Estudiante K-415) y sin recolectar datos personales sensibles ni biométricos.
+        </p>
       </div>
     </div>
   </section>
@@ -143,15 +121,14 @@
   <section id="hubs" class="py-14 px-6">
     <div class="max-w-6xl mx-auto">
       <div class="mb-8">
-        <span class="text-xs font-bold tracking-widest uppercase text-slate-400">Arquitectura y Cumplimiento</span>
+        <span class="text-xs font-tech bold tracking-wider uppercase text-slate-400">ARQUITECTURA Y CUMPLIMIENTO</span>
         <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Cuatro plataformas independientes por sector</h2>
-        <p class="text-sm sm:text-base text-slate-400 mt-1">
+        <p class="text-base text-slate-400 mt-1">
           Repositorios, módulos y servicios segregados para respetar marcos legales, corporativos y normativos de cada ámbito.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
         <!-- 1. K-AURA -->
         <div class="bg-[#0e1422] border border-slate-800 rounded-2xl p-6 flex flex-col justify-between gap-5">
           <div class="flex items-start gap-4">
@@ -159,7 +136,7 @@
               KA
             </div>
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Finanzas · k-aura-ser.onrender.com</span>
+              <span class="text-[11px] font-tech font-bold uppercase tracking-wider text-amber-400">Finanzas · k-aura-ser.onrender.com</span>
               <h3 class="text-xl font-bold text-white">Motor K-AURA</h3>
               <p class="text-sm text-slate-300 mt-1">
                 Gestión financiera y transaccional con separación de servicios, control de flujos y trazabilidad corporativa.
@@ -184,7 +161,7 @@
               KP
             </div>
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400">Educación · k-pro-educacion.onrender.com</span>
+              <span class="text-[11px] font-tech font-bold uppercase tracking-wider text-indigo-400">Educación · k-pro-educacion.onrender.com</span>
               <h3 class="text-xl font-bold text-white">K-Pro-Educación</h3>
               <p class="text-sm text-slate-300 mt-1">
                 Formación y capacitación alineada a procesos normativos, corporativos y legales del sector educativo, en módulo independiente.
@@ -209,7 +186,7 @@
               KI
             </div>
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Industria · kempromed-industrial.onrender.com</span>
+              <span class="text-[11px] font-tech font-bold uppercase tracking-wider text-cyan-400">Industria · kempromed-industrial.onrender.com</span>
               <h3 class="text-xl font-bold text-white">KemProMed Industrial</h3>
               <p class="text-sm text-slate-300 mt-1">
                 Control operativo y de procesos con repositorios y servicios segregados para continuidad industrial y orden corporativo.
@@ -234,7 +211,7 @@
               KN
             </div>
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Salud · kempromed-nexus.onrender.com</span>
+              <span class="text-[11px] font-tech font-bold uppercase tracking-wider text-emerald-400">Salud · kempromed-nexus.onrender.com</span>
               <h3 class="text-xl font-bold text-white">KemProMed Nexus</h3>
               <p class="text-sm text-slate-300 mt-1">
                 Plataforma de salud estructurada bajo cumplimiento normativo, corporativo y legal, con repositorios y servicios separados.
@@ -242,7 +219,7 @@
             </div>
           </div>
           <div class="flex items-center justify-between pt-3 border-t border-slate-800/80">
-            <span class="text-xs text-emerald-400 font-semibold">● Web App activa</span>
+            <span class="text-xs text-slate-400">Web App activa</span>
             <a href="https://kempromed-nexus.onrender.com"
                target="_blank"
                rel="noopener noreferrer"
@@ -251,31 +228,29 @@
             </a>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
   <!-- Pagos y contratación (Stripe) -->
   <section id="pagos" class="py-12 px-6 border-t border-slate-800/80 bg-[#090d16]">
-    <div class="max-w-6xl mx-auto bg-[#0e1422] border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-      <div class="max-w-2xl">
-        <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Esquema de Pagos · Stripe (Kempro-Design)</span>
-        <h2 class="text-2xl font-bold text-white mt-1">Kempro SaaS B2B · $1,000.00 MXN</h2>
-        <p class="text-sm text-slate-300 mt-1.5">
+    <div class="max-w-6xl mx-auto bg-[#0e1422] border border-slate-800 rounded-2xl p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      <div class="max-w-xl">
+        <span class="text-xs font-tech uppercase tracking-wider text-sky-400">Esquema de Pagos · Stripe (Kempro-Design)</span>
+        <h2 class="text-2xl font-bold text-white mt-1">KemPro SaaS B2B · $1,000.00 MXN</h2>
+        <p class="text-sm text-slate-300 mt-2">
           Servicio configurado en Stripe con separación por módulo. Acceso directo al vínculo de pago o atención por WhatsApp para formalización.
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-3 shrink-0">
-        <a href="https://buy.stripe.com/28EfZidkt2Of43j5CQ8bS00"
+        <a href="https://buy.stripe.com/28EfZdkt20f435CQ8b500"
            target="_blank"
            rel="noopener noreferrer"
-           onclick="trackWhatsAppContacto('Pago_Stripe_Directo')"
+           onclick="trackWhatsAppContacto('Pagos_Stripe_Directo')"
            class="bg-sky-600 hover:bg-sky-500 text-white font-semibold px-5 py-3 rounded-lg transition text-sm">
           Pagar con Stripe
         </a>
-
-        <a href="https://wa.me/5216531216270?text=Hola%20equipo%20KemProMed,%20queremos%20informaci%C3%B3n%20sobre%20Kempro%20SaaS%20B2B%20y%20esquema%20de%20pago."
+        <a href="https://wa.me/5216531216270?text=Hola%20Equipo%20KemProMed,%20queremos%20informaci%C3%B3n%20sobre%20KemPro%20SaaS%20B2B%20de%20pago."
            target="_blank"
            rel="noopener noreferrer"
            onclick="trackWhatsAppContacto('Pagos_Stripe_WhatsApp')"
@@ -287,126 +262,125 @@
   </section>
 
   <!-- Pie de página con referencia -->
-  <footer class="border-t border-slate-800/80 bg-[#060911] py-8 px-6 text-sm text-slate-400">
-    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+  <footer class="border-t border-slate-800/80 bg-[#060911] py-8 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
       <div>
-        <div class="font-bold text-white">KemProMed · Ecosistema Tecnológico por Departamentos</div>
-        <div class="text-xs text-slate-400 mt-1">
+        <p class="text-sm font-bold text-white">KemProMed · Ecosistema Tecnológico por Departamentos</p>
+        <p class="text-xs text-slate-400 mt-1">
           Referencia y dirección técnica: <span class="text-slate-200 font-semibold">Dr. Mauro E. Falcón Muñoz</span> · Tel. ref.: <span class="text-slate-200 font-semibold">+52 653 155 2063</span>
-        </div>
-      </div>
-
-      <div class="text-xs text-slate-400">
-        Atención / Citas: <span class="text-emerald-400 font-semibold">+52 653 121 6270</span> · Calendario activo
+        </p>
+        <p class="text-xs text-slate-400 mt-1">
+          Atención / Citas: <span class="text-emerald-400 font-semibold">+52 653 121 6270</span> · Calendario activo
+        </p>
       </div>
     </div>
   </footer>
 
+  <!-- Guía IA del Ecosistema Kempromed -->
+  <div id="kempromed-guide-root" style="position:fixed;bottom:20px;right:20px;z-index:9999;font-family:system-ui,-apple-system,sans-serif;">
+    <button id="guide-toggle-btn" type="button" style="background:#0f172a;color:#ffffff;border:1px solid #334155;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,0.35);">
+      Guía IA · Ecosistema
+    </button>
+
+    <div id="guide-panel" style="display:none;width:320px;max-width:calc(100vw - 32px);background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:16px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,0.45);">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#090d16;border-bottom:1px solid #1e293b;">
+        <div>
+          <div style="font-size:13px;font-weight:700;">Guía del Ecosistema</div>
+          <div style="font-size:11px;color:#94a3b8;">K-Aura · Flow · Nexus · K-Pro-Educacion</div>
+        </div>
+        <button id="guide-close-btn" type="button" style="background:transparent;color:#cbd5e1;border:none;font-size:12px;cursor:pointer;padding:4px 8px;">
+          Cerrar
+        </button>
+      </div>
+
+      <div id="guide-messages" style="padding:12px;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:13px;">
+        <div style="background:#1e293b;color:#f1f5f9;padding:9px 11px;border-radius:12px;line-height:1.45;">
+          Hola, soy el guía del ecosistema. Pregúntame qué hace cada aplicación o cuál te conviene: K-Aura, Kempromed Flow, Kempromed Nexus o K-Pro-Educacion.
+        </div>
+      </div>
+
+      <form id="guide-form" style="display:flex;gap:6px;padding:10px;background:#090d16;border-top:1px solid #1e293b;">
+        <input id="guide-input" type="text" placeholder="Pregunta por las 4 apps..." style="flex:1;background:#1e293b;color:#ffffff;border:1px solid #334155;border-radius:8px;padding:8px 10px;font-size:12px;outline:none;" />
+        <button id="guide-send-btn" type="submit" style="background:#2563eb;color:#ffffff;border:none;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer;">
+          Enviar
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('guide-toggle-btn');
+      const panel = document.getElementById('guide-panel');
+      const closeBtn = document.getElementById('guide-close-btn');
+      const form = document.getElementById('guide-form');
+      const input = document.getElementById('guide-input');
+      const sendBtn = document.getElementById('guide-send-btn');
+      const messagesBox = document.getElementById('guide-messages');
+      const history = [];
+
+      function appendBubble(text, sender) {
+        const bubble = document.createElement('div');
+        bubble.textContent = text;
+        bubble.style.borderRadius = '12px';
+        bubble.style.padding = '9px 11px';
+        bubble.style.lineHeight = '1.45';
+        bubble.style.maxWidth = '88%';
+        if (sender === 'user') {
+          bubble.style.background = '#2563eb';
+          bubble.style.color = '#ffffff';
+          bubble.style.alignSelf = 'flex-end';
+        } else {
+          bubble.style.background = '#1e293b';
+          bubble.style.color = '#f1f5f9';
+          bubble.style.border = '1px solid #334155';
+          bubble.style.alignSelf = 'flex-start';
+        }
+        messagesBox.appendChild(bubble);
+        messagesBox.scrollTop = messagesBox.scrollHeight;
+        return bubble;
+      }
+
+      toggleBtn.addEventListener('click', function () {
+        toggleBtn.style.display = 'none';
+        panel.style.display = 'block';
+        input.focus();
+      });
+
+      closeBtn.addEventListener('click', function () {
+        panel.style.display = 'none';
+        toggleBtn.style.display = 'inline-block';
+      });
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+        appendBubble(text, 'user');
+        history.push({ role: 'user', text: text });
+        input.value = '';
+        sendBtn.disabled = true;
+        const thinkingBubble = appendBubble('Pensando orientación...', 'assistant');
+
+        try {
+          const res = await fetch('/api/ecosystem-guide', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: text, history: history })
+          });
+          if (!res.ok) throw new Error('Error de red');
+          const data = await res.json();
+          const reply = data.reply || 'No pude generar una respuesta en este momento.';
+          thinkingBubble.textContent = reply;
+          history.push({ role: 'assistant', text: reply });
+        } catch (err) {
+          thinkingBubble.textContent = 'Error al consultar /api/ecosystem-guide. Verifica el servidor y GEMINI_API_KEY.';
+        } finally {
+          sendBtn.disabled = false;
+          input.focus();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
-<!-- Guía IA del Ecosistema Kempromed -->
-<div id="kempromed-guide-root" style="position:fixed;bottom:20px;right:20px;z-index:9999;font-family:system-ui,-apple-system,sans-serif;">
-  <button id="guide-toggle-btn" type="button" style="background:#0f172a;color:#ffffff;border:1px solid #334155;border-radius:9999px;padding:12px 16px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,0.35);">
-    Guía IA · Ecosistema
-  </button>
-
-  <div id="guide-panel" style="display:none;width:320px;max-width:calc(100vw - 32px);background:#020617;color:#f1f5f9;border:1px solid #1e293b;border-radius:16px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,0.5);">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#0f172a;border-bottom:1px solid #1e293b;">
-      <div>
-        <div style="font-size:13px;font-weight:600;">Guía del Ecosistema</div>
-        <div style="font-size:11px;color:#94a3b8;">K-Aura · Flow · Nexus · K-Pro-Educacion</div>
-      </div>
-      <button id="guide-close-btn" type="button" style="background:transparent;border:none;color:#cbd5e1;font-size:12px;cursor:pointer;padding:4px 8px;">
-        Cerrar
-      </button>
-    </div>
-
-    <div id="guide-messages" style="padding:12px;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:13px;">
-      <div style="background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:9px 11px;line-height:1.45;">
-        Hola, soy el guía del ecosistema. Pregúntame qué hace cada aplicación o cuál te conviene: K-Aura, Kempromed Flow, Kempromed Nexus o K-Pro-Educacion.
-      </div>
-    </div>
-
-    <form id="guide-form" style="display:flex;gap:6px;padding:10px;background:#0f172a;border-top:1px solid #1e293b;">
-      <input id="guide-input" type="text" placeholder="Pregunta por las 4 apps..." style="flex:1;background:#020617;color:#ffffff;border:1px solid #334155;border-radius:8px;padding:8px 10px;font-size:12px;outline:none;" />
-      <button id="guide-send-btn" type="submit" style="background:#2563eb;color:#ffffff;border:none;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer;">
-        Enviar
-      </button>
-    </form>
-  </div>
-</div>
-
-<script>
-(function () {
-  const toggleBtn = document.getElementById('guide-toggle-btn');
-  const closeBtn = document.getElementById('guide-close-btn');
-  const panel = document.getElementById('guide-panel');
-  const form = document.getElementById('guide-form');
-  const input = document.getElementById('guide-input');
-  const sendBtn = document.getElementById('guide-send-btn');
-  const messagesBox = document.getElementById('guide-messages');
-  const history = [];
-
-  function appendBubble(text, sender) {
-    const bubble = document.createElement('div');
-    bubble.textContent = text;
-    bubble.style.borderRadius = '12px';
-    bubble.style.padding = '9px 11px';
-    bubble.style.lineHeight = '1.45';
-    bubble.style.maxWidth = '88%';
-    if (sender === 'user') {
-      bubble.style.background = '#2563eb';
-      bubble.style.color = '#ffffff';
-      bubble.style.alignSelf = 'flex-end';
-    } else {
-      bubble.style.background = '#0f172a';
-      bubble.style.color = '#f1f5f9';
-      bubble.style.border = '1px solid #1e293b';
-      bubble.style.alignSelf = 'flex-start';
-    }
-    messagesBox.appendChild(bubble);
-    messagesBox.scrollTop = messagesBox.scrollHeight;
-    return bubble;
-  }
-
-  toggleBtn.addEventListener('click', function () {
-    toggleBtn.style.display = 'none';
-    panel.style.display = 'block';
-    input.focus();
-  });
-
-  closeBtn.addEventListener('click', function () {
-    panel.style.display = 'none';
-    toggleBtn.style.display = 'inline-block';
-  });
-
-  form.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    const text = input.value.trim();
-    if (!text) return;
-    appendBubble(text, 'user');
-    history.push({ role: 'user', text: text });
-    input.value = '';
-    sendBtn.disabled = true;
-    const thinkingBubble = appendBubble('Pensando orientación...', 'assistant');
-
-    try {
-      const res = await fetch('/api/ecosystem-guide', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text, history: history })
-      });
-      if (!res.ok) throw new Error('Error de red');
-      const data = await res.json();
-      const reply = data.reply || 'No pude generar una respuesta en este momento.';
-      thinkingBubble.textContent = reply;
-      history.push({ role: 'assistant', text: reply });
-    } catch (err) {
-      thinkingBubble.textContent = 'Error al consultar /api/ecosystem-guide. Verifica el servidor y GEMINI_API_KEY.';
-    } finally {
-      sendBtn.disabled = false;
-      input.focus();
-    }
-  });
-})();
-</script>
